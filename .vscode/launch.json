@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug firmware (GDB, MSYS2 UCRT64)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug/temp_controller.exe",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
+      "stopAtEntry": false,
+      "preLaunchTask": "make debug-build",
+      "setupCommands": [ { "text": "-enable-pretty-printing", "ignoreFailures": true } ]
+    }
+  ]
+}

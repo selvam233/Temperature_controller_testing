@@ -1,0 +1,27 @@
+# build + generated output (keep the folders via .gitkeep)
+build/*
+!build/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# coverage artefacts
+*.gcda
+*.gcno
+*.gcov
+*.info
+
+# binaries / objects
+*.o
+*.d
+*.exe
+*.out
+*.stackdump
+
+# editors / OS
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/c_cpp_properties.json
+.DS_Store
+Thumbs.db

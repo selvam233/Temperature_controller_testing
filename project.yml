@@ -1,0 +1,54 @@
+---
+# Ceedling project configuration (Ceedling 1.x). Unity and CMock are bundled
+# with the Ceedling gem, so nothing else has to be vendored.
+:project:
+  :build_root: build/ceedling
+  :use_mocks: TRUE
+  :use_test_preprocessor: :all
+  :test_file_prefix: test_
+  :default_tasks:
+    - test:all
+
+:paths:
+  :test:
+    - +:test/**
+    - -:test/stress          # plain C harness for `make sanitize`, not a unit test
+  :source:
+    - src/**
+    - platform/**
+  :include:
+    - inc/**
+
+:defines:
+  :test:
+    - UNIT_TEST
+
+# Strict warnings for the code under test. -Werror/-pedantic are enforced by
+# the Makefile build, because Unity/CMock generated code is not warning-clean.
+:flags:
+  :test:
+    :compile:
+      :*:
+        - -std=c11
+        - -Wall
+        - -Wextra
+
+:cmock:
+  :mock_prefix: mock_
+  :enforce_strict_ordering: TRUE
+  :plugins:
+    - :expect_any_args       # sensor_driver_read_ExpectAnyArgsAndReturn()
+    - :return_thru_ptr       # sensor_driver_read_ReturnThruPtr_temp_c()
+  :treat_as:                 # compare our enums as plain ints
+    status_t: INT
+    fan_state_t: INT
+
+:plugins:
+  :load_paths: []
+  :enabled:
+    - report_tests_pretty_stdout
+    - gcov                   # `ceedling gcov:all` -> .gcda/.gcno for lcov
+
+:gcov:
+  :summaries: TRUE           # per-file coverage summary on the console
+...
